@@ -3,154 +3,107 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Writing — Chinmayi K R</title>
   <meta name="description" content="Technical writing by Chinmayi K R.">
+  <meta name="author" content="Chinmayi K R">
+  <meta name="theme-color" content="#05030a">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
 
-  <!-- Preload authentic modern grotesk & display fonts -->
-  <link rel="preload" href="/fonts/BT-Grotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/BT-Grotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/BT-Grotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chinmayi K R — SDE & AI/ML Engineer">
+  <meta property="og:description"
+    content="Software Development Engineer & AI/ML Engineer building real-time systems, inference runtimes, and developer tools. Come farm some aura.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preload" href="/fonts/BT-Glyphius-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BT-Grotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/AnonymousPro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
 
-  <link rel="stylesheet" href="/style.css">
-</head>
-
-<body>
-
-  <!-- ── 3-Line Menu Trigger Button (Top Right Corner) ─────────── -->
-  <button class="menu-trigger-btn" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false"
-    aria-controls="menuDropdown">
-    <span class="menu-bar"></span>
-    <span class="menu-bar"></span>
-    <span class="menu-bar"></span>
-  </button>
-
-  <!-- Menu Backdrop Scrim -->
-  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
-
-  <!-- Concealed Menu Dropdown -->
-  <div class="menu-dropdown" id="menuDropdown" role="dialog" aria-modal="true" aria-label="Main navigation menu">
-    <nav class="drawer-nav">
-      <a href="/" class="drawer-nav-item">
-        <span class="drawer-nav-label">Home</span>
-        <span class="drawer-nav-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="/projects" class="drawer-nav-item">
-        <span class="drawer-nav-label">Projects</span>
-        <span class="drawer-nav-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="/blogs" class="drawer-nav-item active">
-        <span class="drawer-nav-label">Writing</span>
-        <span class="drawer-nav-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="/#experience" class="drawer-nav-item">
-        <span class="drawer-nav-label">Experience</span>
-        <span class="drawer-nav-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="/#contact" class="drawer-nav-item">
-        <span class="drawer-nav-label">Contact</span>
-        <span class="drawer-nav-arrow" aria-hidden="true">↗</span>
-      </a>
-    </nav>
-  </div>
-
-  <div class="page-container">
-
-    <div class="hero-section" style="padding-bottom: 32px;">
-      <h1 class="hero-statement" style="font-size: 2.2rem;">
-        Writing
-      </h1>
-      <p class="hero-bio-text">
-        Essays and technical breakdowns on machine learning models, inference runtimes, and engineering experiments.
-      </p>
-    </div>
-
-    <div class="writing-container">
-      <a href="https://diffusiononmlx.netlify.app/" target="_blank" rel="noopener" class="writing-card">
-        <div class="writing-info">
-          <h2 class="writing-headline">The Diffusion Revolt, LLaDA and Masked Diffusion Language Models</h2>
-          <p class="writing-summary">
-            An exploration of non-autoregressive masked diffusion models for text generation and porting them to Apple
-            Silicon using Apple's MLX framework.
-          </p>
-          <span class="writing-meta-tag">diffusiononmlx.netlify.app · May 2026</span>
-        </div>
-        <span class="writing-arrow-btn">Read Article ↗</span>
-      </a>
-    </div>
-
-    <!-- Minimal Footer -->
-    <footer class="footer-shell" role="contentinfo">
-      <div class="footer-bottom" style="border: none; padding: 0;">
-        <span>© Chinmayi</span>
-        <span><a href="/">← Return Home</a></span>
-      </div>
-    </footer>
-
-  </div>
-
-  <div class="toast-notice" id="toastNotice" role="status" aria-live="polite">
-    Copied to clipboard
-  </div>
-
-  <script>
-    // ── 3-Line Menu Interaction ─────────────────────────────────────
-    const menuToggle = document.getElementById("menuToggle");
-    const menuDropdown = document.getElementById("menuDropdown");
-    const menuBackdrop = document.getElementById("menuBackdrop");
-
-    function openMenu() {
-      if (!menuToggle || !menuDropdown) return;
-      menuToggle.classList.add("open");
-      menuToggle.setAttribute("aria-expanded", "true");
-      menuDropdown.classList.add("visible");
-      if (menuBackdrop) menuBackdrop.classList.add("visible");
-    }
-
-    function closeMenu() {
-      if (!menuToggle || !menuDropdown) return;
-      menuToggle.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuDropdown.classList.remove("visible");
-      if (menuBackdrop) menuBackdrop.classList.remove("visible");
-    }
-
-    if (menuToggle) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = menuToggle.classList.contains("open");
-        if (isOpen) closeMenu();
-        else openMenu();
-      });
-    }
-
-    if (menuBackdrop) {
-      menuBackdrop.addEventListener("click", closeMenu);
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMenu();
-    });
-
-    document.querySelectorAll(".drawer-nav-item").forEach(item => {
-      item.addEventListener("click", () => {
-        closeMenu();
-      });
-    });
-
-    function copyEmail(text, triggerEl) {
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById("toastNotice");
-        toast.textContent = `Copied ${text} to clipboard`;
-        toast.classList.add("visible");
-        setTimeout(() => toast.classList.remove("visible"), 2200);
-      }).catch(() => {
-        window.location.href = `mailto:${text}`;
-      });
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
     }
   </script>
+  <link rel="stylesheet" href="/css/aura.css">
+</head>
+
+<body data-page="lore">
+
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="bg-fallback" aria-hidden="true"></div>
+
+  <!-- ── HUD ────────────────────────────────────────────── -->
+  <header class="hud" data-ui>
+    <a href="/" class="hud-aura" aria-label="Aura meter">
+      <span class="hud-label">AURA</span>
+      <span class="hud-val" id="auraVal">0</span>
+      <span class="hud-rank" id="rankName">NPC</span>
+      <span class="hud-bar"><i id="auraBar"></i></span>
+    </a>
+    <div class="hud-combo" id="combo" aria-hidden="true"><b id="comboN">x2</b><span>COMBO</span></div>
+    <div class="hud-right">
+      <button class="hud-btn" id="soundBtn" aria-pressed="false" aria-label="Toggle sound">♪ <span>OFF</span></button>
+      <button class="hud-btn" id="pauseBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="pause-ico"><i></i><i></i></span> MENU
+      </button>
+    </div>
+  </header>
+
+  <div class="zone-banner" id="zoneBanner" aria-hidden="true">
+    <span class="zb-kicker" id="zbKicker">ZONE 01</span>
+    <span class="zb-name" id="zbName">SPAWN POINT</span>
+  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <div class="fx-layer" id="fx" aria-hidden="true"></div>
+  <div class="rankup" id="rankup" aria-hidden="true"></div>
+  <div class="reticle" id="reticle" aria-hidden="true"><i></i></div>
+
+  <!-- ── Pause menu ─────────────────────────────────────── -->
+  <div class="pause" id="pause" role="dialog" aria-modal="true" aria-label="Menu" hidden data-ui>
+    <div class="pause-inner">
+      <p class="pause-kicker">— PAUSED —</p>
+      <nav class="pause-nav">
+        <button data-close>Resume</button>
+        <a href="/">Spawn Point</a>
+        <a href="/#quests">Quest Select</a>
+        <a href="/#achievements">Achievements</a>
+        <a href="/#lore">Lore</a>
+        <a href="/#boss">Final Boss</a>
+      </nav>
+      <div class="trophy-case">
+        <p class="pause-sub">TROPHIES <span id="trophyCount">0/0</span></p>
+        <ul class="trophy-grid" id="trophyGrid"></ul>
+      </div>
+      <p class="pause-tip">Esc to resume · your aura is saved on this device</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="zone" data-zone="3" data-name="LORE">
+      <header class="zone-head">
+        <a class="back" href="/">◂ BACK TO SPAWN</a>
+        <p class="zone-kicker">LORE ARCHIVE</p>
+        <h1 class="zone-title">Lore</h1>
+        <p class="zone-sub">Essays and technical breakdowns on machine learning models, inference runtimes, and engineering experiments.</p>
+      </header>
+      <a href="https://diffusiononmlx.netlify.app/" target="_blank" rel="noopener" class="lore-card panel reveal" id="loreCard">
+        <span class="lore-no">ENTRY 001 · MAY 2026</span>
+        <h2 class="lore-title">The Diffusion Revolt, LLaDA and Masked Diffusion Language Models</h2>
+        <p class="lore-desc">An exploration of non-autoregressive masked diffusion models for text generation and porting
+          them to Apple Silicon using Apple's MLX framework.</p>
+        <span class="lore-cta">READ ENTRY ↗</span>
+        <span class="lore-glyphs" aria-hidden="true">▚▞▚ ▞▚▞ ▚▚▞</span>
+      </a>
+    </section>
+  </main>
+
+  <script type="module" src="/js/game.js"></script>
 </body>
 
 </html>

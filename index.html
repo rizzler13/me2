@@ -3,502 +3,257 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Chinmayi K R — SDE & AI/ML Engineer</title>
   <meta name="description"
     content="Chinmayi K R. Software Development Engineer & AI/ML Engineer building real-time systems, inference runtimes, and developer tools.">
   <meta name="author" content="Chinmayi K R">
+  <meta name="theme-color" content="#05030a">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Chinmayi K R — SDE & AI/ML Engineer">
   <meta property="og:description"
-    content="Software Development Engineer & AI/ML Engineer building real-time systems, inference runtimes, and developer tools.">
+    content="Software Development Engineer & AI/ML Engineer building real-time systems, inference runtimes, and developer tools. Come farm some aura.">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Preload authentic modern grotesk & display fonts -->
-  <link rel="preload" href="/fonts/BT-Grotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/BT-Grotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/BT-Grotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BT-Glyphius-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BT-Grotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/AnonymousPro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
 
-  <link rel="stylesheet" href="/style.css">
-</head>
-
-<body>
-
-  <!-- ── 3-Line Menu Trigger Button (Top Right Corner) ─────────── -->
-  <button class="menu-trigger-btn" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false"
-    aria-controls="menuDropdown">
-    <span class="menu-bar"></span>
-    <span class="menu-bar"></span>
-    <span class="menu-bar"></span>
-  </button>
-
-  <!-- Menu Backdrop Scrim -->
-  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
-
-  <!-- Concealed Menu Dropdown -->
-  <div class="menu-dropdown" id="menuDropdown" role="dialog" aria-modal="true" aria-label="Main navigation menu">
-    <nav class="drawer-nav">
-      <a href="#projects" class="drawer-nav-item">
-        <span class="drawer-nav-label">Projects</span>
-        <span class="drawer-nav-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="/blogs" class="drawer-nav-item">
-        <span class="drawer-nav-label">Writing</span>
-        <span class="drawer-nav-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="#experience" class="drawer-nav-item">
-        <span class="drawer-nav-label">Experience</span>
-        <span class="drawer-nav-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="#contact" class="drawer-nav-item">
-        <span class="drawer-nav-label">Contact</span>
-        <span class="drawer-nav-arrow" aria-hidden="true">↗</span>
-      </a>
-    </nav>
-  </div>
-
-  <div class="page-container">
-
-    <!-- ── Hero Section (Direct, clean, no jargon) ────────────────── -->
-    <section class="hero-section" aria-label="Introduction">
-      <div class="hero-brand-masthead">
-        <h1 class="hero-brand-title">Chinmayi</h1>
-      </div>
-
-      <p class="hero-statement">
-        Building real-time data pipelines, local model inference runtimes, and interactive developer platforms.
-      </p>
-
-      <p class="hero-bio-text">
-        I work across software engineering and machine learning, from porting diffusion models to Apple Silicon with
-        MLX, to building high-throughput ingestion pipelines in Go, real-time voice agents over WebSockets, and
-        distributed cloud simulators.
-      </p>
-    </section>
-
-    <!-- ── Projects Showcase (Scroll-Driven Interactive Deck) ──── -->
-    <section id="projects" aria-labelledby="heading-projects">
-      <div class="section-header-row">
-        <h2 class="section-title" id="heading-projects">Projects</h2>
-        <span class="section-aside-link">featured projects</span>
-      </div>
-
-      <div class="systems-deck" id="systemsDeck">
-
-        <!-- Left: Project Selector List (Scroll-Driven Triggers) -->
-        <div class="deck-index-list" role="tablist" aria-label="Project selection">
-
-          <button class="deck-item-btn active" onclick="handleProjectClick(0)" id="proj-tab-0" data-index="0" role="tab"
-            aria-selected="true">
-            <h3 class="deck-item-name">Saraswati</h3>
-            <p class="deck-item-tagline">
-              Real-time AI research intelligence radar aggregating and ranking trending papers across academic
-              platforms.
-            </p>
-          </button>
-
-          <button class="deck-item-btn" onclick="handleProjectClick(1)" id="proj-tab-1" data-index="1" role="tab"
-            aria-selected="false">
-            <h3 class="deck-item-name">Waypoint</h3>
-            <p class="deck-item-tagline">
-              Interactive cloud infrastructure simulator and distributed architecture visualizer.
-            </p>
-          </button>
-
-          <button class="deck-item-btn" onclick="handleProjectClick(2)" id="proj-tab-2" data-index="2" role="tab"
-            aria-selected="false">
-            <h3 class="deck-item-name">Vāk</h3>
-            <p class="deck-item-tagline">
-              Ultra-low latency real-time voice intelligence agent with streaming acoustic inference over WebSockets.
-            </p>
-          </button>
-
-          <button class="deck-item-btn" onclick="handleProjectClick(3)" id="proj-tab-3" data-index="3" role="tab"
-            aria-selected="false">
-            <h3 class="deck-item-name">Diffusion on MLX</h3>
-            <p class="deck-item-tagline">
-              LLaDA masked diffusion language model ported to Apple Silicon unified memory via Apple MLX.
-            </p>
-          </button>
-
-          <button class="deck-item-btn" onclick="handleProjectClick(4)" id="proj-tab-4" data-index="4" role="tab"
-            aria-selected="false">
-            <h3 class="deck-item-name">ASL QC</h3>
-            <p class="deck-item-tagline">
-              Automated quality control tooling and pipeline analytics for ASL Magnetic Resonance Imaging data.
-            </p>
-          </button>
-
-        </div>
-
-        <!-- Right: Viewport Stage -->
-        <div class="deck-viewport-stage" id="viewportCard">
-          <div class="viewport-head">
-            <h3 class="viewport-title" id="viewTitle">Saraswati</h3>
-            <div class="viewport-actions">
-              <a href="https://saraswati-eight.vercel.app/" target="_blank" rel="noopener" class="btn-pill-primary"
-                id="viewLiveBtn">
-                <span>Launch</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="https://github.com/rizzler13/saraswati" target="_blank" rel="noopener" class="btn-pill-secondary"
-                id="viewSourceBtn">
-                <span>Source</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="viewport-canvas-frame">
-            <img src="/sarasvg.svg" alt="Project visual" id="viewImage" loading="eager">
-          </div>
-
-          <div class="viewport-footer">
-            <p class="viewport-desc" id="viewDesc">
-              A real-time AI research intelligence radar that tracks, aggregates, and ranks trending computer science
-              papers across academic platforms. Built with an asynchronous Go data ingestion pipeline and vLLM neural
-              summarization.
-            </p>
-            <div class="viewport-stack-pills" id="viewStack">
-              <span class="stack-tag-pill">TypeScript</span>
-              <span class="stack-tag-pill">Go</span>
-              <span class="stack-tag-pill">vLLM</span>
-              <span class="stack-tag-pill">Redis</span>
-              <span class="stack-tag-pill">AWS</span>
-              <span class="stack-tag-pill">Docker</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ── Writing (100% Authentic — Only Real Blog Post) ──────────── -->
-    <section id="writing" aria-labelledby="heading-writing">
-      <div class="section-header-row">
-        <h2 class="section-title" id="heading-writing">Writing</h2>
-      </div>
-
-      <div class="writing-container">
-        <a href="https://diffusiononmlx.netlify.app/" target="_blank" rel="noopener" class="writing-card">
-          <div class="writing-info">
-            <h3 class="writing-headline">The Diffusion Revolt, LLaDA and Masked Diffusion Language Models</h3>
-            <p class="writing-summary">
-              An exploration of non-autoregressive masked diffusion models for text generation and porting them to Apple
-              Silicon using Apple's MLX framework.
-            </p>
-            <span class="writing-meta-tag">diffusiononmlx.netlify.app · May 2026</span>
-          </div>
-          <span class="writing-arrow-btn">Read Article ↗</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ── Experience (Verified Milestones, No Jargon) ────────────── -->
-    <section id="experience" aria-labelledby="heading-exp">
-      <div class="section-header-row">
-        <h2 class="section-title" id="heading-exp">Experience &amp; Highlights</h2>
-      </div>
-
-      <div class="experience-list">
-        <div class="experience-item">
-          <div class="experience-content">
-            <h3 class="experience-org">ISRO Hackathon</h3>
-            <p class="experience-role">National Finalist (2024)</p>
-            <p class="experience-desc">
-              Engineered a 3D terrain visualization engine and telemetry data processing pipeline for Chandrayaan-2
-              lunar orbiter datasets.
-            </p>
-          </div>
-        </div>
-
-        <div class="experience-item">
-          <div class="experience-content">
-            <h3 class="experience-org">Naxxatra Sciences</h3>
-            <p class="experience-role">Student Researcher (2024 – 2025)</p>
-            <p class="experience-desc">
-              Researched neural network topology and built deep learning educational models and Python exercises from
-              first principles.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── Minimal Footer / Contact ────────────────────────────────── -->
-    <footer class="footer-shell" id="contact" role="contentinfo">
-      <div class="footer-top">
-        <h2 class="footer-heading">
-          Interested in working together or discussing systems and AI/ML?
-        </h2>
-
-        <div class="footer-contact-actions">
-          <button class="copy-email-card" onclick="copyEmail('chinmayikr5@gmail.com', this)">
-            <span class="copy-email-text">chinmayikr5@gmail.com</span>
-            <span class="copy-email-badge">Copy</span>
-          </button>
-
-          <nav class="footer-socials" aria-label="External profiles">
-            <a href="https://github.com/rizzler13" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://x.com/realrizzler13" target="_blank" rel="noopener">X / Twitter ↗</a>
-            <a href="https://www.linkedin.com/in/chinmayi-kr" target="_blank" rel="noopener">LinkedIn ↗</a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© chinmayi</span>
-      </div>
-    </footer>
-
-  </div>
-
-  <!-- Toast Notification -->
-  <div class="toast-notice" id="toastNotice" role="status" aria-live="polite">
-    Copied to clipboard
-  </div>
-
-  <!-- ── Interactive Client Script ──────────────────────────────── -->
-  <script>
-    const projects = [
-      {
-        title: "Saraswati",
-        desc: "A real-time AI research intelligence radar that tracks, aggregates, and ranks trending computer science papers across academic platforms. Built with an asynchronous Go data ingestion pipeline and vLLM neural summarization.",
-        image: "/sarasvg.svg",
-        stack: ["TypeScript", "Go", "vLLM", "Redis", "AWS", "Docker"],
-        live: "https://saraswati-eight.vercel.app/",
-        source: "https://github.com/rizzler13/saraswati"
-      },
-      {
-        title: "Waypoint",
-        desc: "Interactive cloud infrastructure simulator and learning platform. Walk through a live-evolving architectural diagram simulating distributed topologies, traffic surges, and failover states.",
-        image: "/cloudsvg.svg",
-        stack: ["Next.js", "React Flow", "MDX", "TailwindCSS"],
-        live: "https://d30924xgb9fh2u.cloudfront.net/",
-        source: "https://github.com/rizzler13/waypoint"
-      },
-      {
-        title: "Vāk",
-        desc: "An ultra-low latency real-time voice intelligence agent designed to guide structured discussions and keep dialogue focused, featuring streaming acoustic inference over WebSockets.",
-        image: "/vaksvg.svg",
-        stack: ["Python", "WebSockets", "Streaming Audio"],
-        live: "https://d3bxrzk8mr4zou.cloudfront.net/",
-        source: "https://github.com/rizzler13/vak"
-      },
-      {
-        title: "Diffusion on MLX",
-        desc: "Port of the LLaDA masked diffusion language model to Apple Silicon unified memory architecture via Apple MLX. Achieves hardware-optimized local generation without PyTorch runtime overhead by exploiting native unified memory bandwidth.",
-        image: "/domsvg.svg",
-        stack: ["Python", "Apple MLX", "Diffusion Transformers", "Metal"],
-        live: "https://github.com/rizzler13/mlx-d",
-        source: "https://github.com/rizzler13/mlx-d"
-      },
-      {
-        title: "ASL QC",
-        desc: "Automated quality control tooling and pipeline analytics for Arterial Spin Labeling (ASL) Magnetic Resonance Imaging data in neurological research.",
-        image: "/mrisvg.svg",
-        stack: ["Python", "NumPy", "Signal Processing"],
-        live: "https://github.com/rizzler13/asl-qc",
-        source: "https://github.com/rizzler13/asl-qc"
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
-    ];
-
-    let currentProjectIndex = 0;
-    let isManualClick = false;
-    let manualClickTimeout = null;
-    let isTicking = false;
-
-    function selectProject(index, animate = true) {
-      if (index < 0 || index >= projects.length) return;
-      if (index === currentProjectIndex && !animate) return;
-      currentProjectIndex = index;
-      const p = projects[index];
-
-      // Update tabs
-      for (let i = 0; i < projects.length; i++) {
-        const tab = document.getElementById(`proj-tab-${i}`);
-        if (tab) {
-          const isActive = (i === index);
-          tab.classList.toggle("active", isActive);
-          tab.setAttribute("aria-selected", isActive ? "true" : "false");
-        }
-      }
-
-      // Update viewport stage with smooth content crossfade
-      const stage = document.getElementById("viewportCard");
-      if (animate && stage) {
-        stage.classList.add("switching");
-      }
-
-      setTimeout(() => {
-        const elTitle = document.getElementById("viewTitle");
-        const elDesc = document.getElementById("viewDesc");
-        const elImg = document.getElementById("viewImage");
-        const elLive = document.getElementById("viewLiveBtn");
-        const elSource = document.getElementById("viewSourceBtn");
-        const elStack = document.getElementById("viewStack");
-
-        if (elTitle) elTitle.textContent = p.title;
-        if (elDesc) elDesc.textContent = p.desc;
-        if (elImg) {
-          elImg.src = p.image;
-          elImg.alt = `${p.title} visual`;
-        }
-        if (elLive) elLive.href = p.live;
-        if (elSource) elSource.href = p.source;
-        if (elStack) {
-          elStack.innerHTML = p.stack.map(s => `<span class="stack-tag-pill">${s}</span>`).join("");
-        }
-
-        if (animate && stage) {
-          setTimeout(() => {
-            stage.classList.remove("switching");
-          }, 30);
-        }
-      }, animate ? 120 : 0);
-    }
-
-    function handleProjectClick(index) {
-      if (index === currentProjectIndex) return;
-      isManualClick = true;
-      selectProject(index, true);
-
-      const tab = document.getElementById(`proj-tab-${index}`);
-      if (tab) {
-        if (window.innerWidth > 960) {
-          const rect = tab.getBoundingClientRect();
-          const targetScrollY = window.scrollY + rect.top - (window.innerHeight * 0.44 - rect.height / 2);
-          window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
-        } else {
-          tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        }
-      }
-
-      clearTimeout(manualClickTimeout);
-      manualClickTimeout = setTimeout(() => {
-        isManualClick = false;
-      }, 700);
-    }
-
-    // Cancel manual click lock immediately if the user touches the wheel or screen
-    window.addEventListener("wheel", () => {
-      if (isManualClick) isManualClick = false;
-    }, { passive: true });
-
-    window.addEventListener("touchstart", () => {
-      if (isManualClick) isManualClick = false;
-    }, { passive: true });
-
-    // ── Deterministic, Jitter-Free Scroll-Spy ───────────────────────
-    // Linear progression: tracks project closest to focal line; stops at last project.
-    function evaluateScroll() {
-      if (isManualClick || window.innerWidth <= 960) return;
-
-      const deck = document.getElementById("projects");
-      if (!deck) return;
-      const deckRect = deck.getBoundingClientRect();
-
-      // Only check if project deck is near or within view
-      if (deckRect.bottom < 0 || deckRect.top > window.innerHeight) return;
-
-      const focalY = window.innerHeight * 0.44;
-      const cards = document.querySelectorAll(".deck-item-btn");
-
-      let closestIndex = -1;
-      let minDistance = Infinity;
-
-      cards.forEach((card, idx) => {
-        const rect = card.getBoundingClientRect();
-        const cardCenter = rect.top + rect.height / 2;
-        const distance = Math.abs(cardCenter - focalY);
-        if (distance < minDistance) {
-          minDistance = distance;
-          closestIndex = idx;
-        }
-      });
-
-      if (closestIndex !== -1 && closestIndex !== currentProjectIndex) {
-        selectProject(closestIndex, true);
-      }
-    }
-
-    window.addEventListener("scroll", () => {
-      if (!isTicking) {
-        window.requestAnimationFrame(() => {
-          evaluateScroll();
-          isTicking = false;
-        });
-        isTicking = true;
-      }
-    }, { passive: true });
-
-    // Initial evaluation on load
-    window.addEventListener("DOMContentLoaded", () => {
-      evaluateScroll();
-    });
-
-    // ── 3-Line Menu Interaction ─────────────────────────────────────
-    const menuToggle = document.getElementById("menuToggle");
-    const menuDropdown = document.getElementById("menuDropdown");
-    const menuBackdrop = document.getElementById("menuBackdrop");
-
-    function openMenu() {
-      if (!menuToggle || !menuDropdown) return;
-      menuToggle.classList.add("open");
-      menuToggle.setAttribute("aria-expanded", "true");
-      menuDropdown.classList.add("visible");
-      if (menuBackdrop) menuBackdrop.classList.add("visible");
-    }
-
-    function closeMenu() {
-      if (!menuToggle || !menuDropdown) return;
-      menuToggle.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuDropdown.classList.remove("visible");
-      if (menuBackdrop) menuBackdrop.classList.remove("visible");
-    }
-
-    if (menuToggle) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = menuToggle.classList.contains("open");
-        if (isOpen) closeMenu();
-        else openMenu();
-      });
-    }
-
-    if (menuBackdrop) {
-      menuBackdrop.addEventListener("click", closeMenu);
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMenu();
-    });
-
-    document.querySelectorAll(".drawer-nav-item").forEach(item => {
-      item.addEventListener("click", () => {
-        closeMenu();
-      });
-    });
-
-    // Copy Email Toast
-    function copyEmail(text, triggerEl) {
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById("toastNotice");
-        toast.textContent = `Copied ${text} to clipboard`;
-        toast.classList.add("visible");
-        setTimeout(() => {
-          toast.classList.remove("visible");
-        }, 2200);
-      }).catch(() => {
-        window.location.href = `mailto:${text}`;
-      });
     }
   </script>
+  <link rel="stylesheet" href="/css/aura.css">
+</head>
+
+<body class="booting" data-page="home">
+
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="bg-fallback" aria-hidden="true"></div>
+
+  <!-- ── Boot ───────────────────────────────────────────── -->
+  <div id="boot" class="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <pre class="boot-log" id="bootLog"></pre>
+      <div class="boot-bar"><i id="bootBar"></i></div>
+      <p class="boot-press" id="bootPress">PRESS ANY KEY <span>/ TAP</span> TO START</p>
+    </div>
+  </div>
+
+  <!-- ── HUD ────────────────────────────────────────────── -->
+  <header class="hud" data-ui>
+    <a href="#spawn" class="hud-aura" aria-label="Aura meter">
+      <span class="hud-label">AURA</span>
+      <span class="hud-val" id="auraVal">0</span>
+      <span class="hud-rank" id="rankName">NPC</span>
+      <span class="hud-bar"><i id="auraBar"></i></span>
+    </a>
+    <div class="hud-combo" id="combo" aria-hidden="true"><b id="comboN">x2</b><span>COMBO</span></div>
+    <div class="hud-right">
+      <button class="hud-btn" id="soundBtn" aria-pressed="false" aria-label="Toggle sound">♪ <span>OFF</span></button>
+      <button class="hud-btn" id="pauseBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="pause-ico"><i></i><i></i></span> MENU
+      </button>
+    </div>
+  </header>
+
+  <div class="zone-banner" id="zoneBanner" aria-hidden="true">
+    <span class="zb-kicker" id="zbKicker">ZONE 01</span>
+    <span class="zb-name" id="zbName">SPAWN POINT</span>
+  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <div class="fx-layer" id="fx" aria-hidden="true"></div>
+  <div class="rankup" id="rankup" aria-hidden="true"></div>
+  <div class="reticle" id="reticle" aria-hidden="true"><i></i></div>
+
+  <!-- ── Pause menu ─────────────────────────────────────── -->
+  <div class="pause" id="pause" role="dialog" aria-modal="true" aria-label="Menu" hidden data-ui>
+    <div class="pause-inner">
+      <p class="pause-kicker">— PAUSED —</p>
+      <nav class="pause-nav">
+        <button data-close>Resume</button>
+        <a href="#quests">Quest Select</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#lore">Lore</a>
+        <a href="#boss">Final Boss</a>
+      </nav>
+      <div class="trophy-case">
+        <p class="pause-sub">TROPHIES <span id="trophyCount">0/0</span></p>
+        <ul class="trophy-grid" id="trophyGrid"></ul>
+      </div>
+      <p class="pause-tip">Esc to resume · your aura is saved on this device</p>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ── ZONE 01 · SPAWN ──────────────────────────────── -->
+    <section id="spawn" class="zone hero" data-zone="0" data-name="SPAWN POINT">
+      <p class="eyebrow"><span class="blink">●</span> PLAYER 1 READY</p>
+      <h1 class="name" id="heroName" aria-label="Chinmayi">CHINMAYI</h1>
+      <p class="class-line">
+        <span class="chip">SDE</span><span class="x">×</span><span class="chip">AI/ML ENGINEER</span>
+      </p>
+
+      <div class="stat-card panel">
+        <dl>
+          <div><dt>CLASS</dt><dd>Systems × Machine Learning</dd></div>
+          <div><dt>MAIN</dt><dd>Go · Python · TypeScript</dd></div>
+          <div><dt>SPECIAL</dt><dd>Diffusion models on Apple Silicon</dd></div>
+          <div><dt>PASSIVE</dt><dd>Real-time everything</dd></div>
+        </dl>
+        <p class="bio">
+          I work across software engineering and machine learning, from porting diffusion models to Apple Silicon
+          with MLX, to building high-throughput ingestion pipelines in Go, real-time voice agents over WebSockets, and
+          distributed cloud simulators.
+        </p>
+      </div>
+
+      <div class="hint" data-ui>
+        <span class="hint-key">◎</span>
+        <span class="hint-desktop">sweep your cursor through the shards to <b>farm aura</b> · click the core</span>
+        <span class="hint-touch">drag through the shards to <b>farm aura</b> · tap the core</span>
+      </div>
+
+      <a href="#quests" class="scroll-cue">PRESS <kbd>▼</kbd> TO CONTINUE</a>
+    </section>
+
+    <!-- ── ZONE 02 · QUESTS ─────────────────────────────── -->
+    <section id="quests" class="zone" data-zone="1" data-name="QUEST SELECT">
+      <header class="zone-head">
+        <p class="zone-kicker">ZONE 02</p>
+        <h2 class="zone-title">Select your quest</h2>
+        <p class="zone-sub">Five shipped builds. Pick one for the briefing.</p>
+      </header>
+      <div class="quest-grid" id="questGrid"></div>
+      <noscript>
+        <ul class="panel">
+          <li><a href="https://saraswati-eight.vercel.app/">Saraswati</a> — real-time AI research radar</li>
+          <li><a href="https://d30924xgb9fh2u.cloudfront.net/">Waypoint</a> — cloud infrastructure simulator</li>
+          <li><a href="https://d3bxrzk8mr4zou.cloudfront.net/">Vāk</a> — real-time voice agent</li>
+          <li><a href="https://github.com/rizzler13/mlx-d">Diffusion on MLX</a> — LLaDA on Apple Silicon</li>
+          <li><a href="https://github.com/rizzler13/asl-qc">ASL QC</a> — MRI quality control tooling</li>
+        </ul>
+      </noscript>
+    </section>
+
+    <!-- ── ZONE 03 · ACHIEVEMENTS ───────────────────────── -->
+    <section id="achievements" class="zone" data-zone="2" data-name="ACHIEVEMENTS · IRL">
+      <header class="zone-head">
+        <p class="zone-kicker">ZONE 03</p>
+        <h2 class="zone-title">Achievements unlocked</h2>
+        <p class="zone-sub">Real ones. No cheat codes used.</p>
+      </header>
+      <ul class="ach-list">
+        <li class="ach panel reveal">
+          <span class="ach-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Zm-3 1h3v2a3 3 0 0 1-3-2Zm16 0h-3v2a3 3 0 0 0 3-2ZM10 13h4v3h3v3H7v-3h3v-3Z" /></svg>
+          </span>
+          <div class="ach-body">
+            <p class="ach-kicker">ACHIEVEMENT UNLOCKED · 2024</p>
+            <h3 class="ach-title">ISRO Hackathon — National Finalist</h3>
+            <p class="ach-desc">Engineered a 3D terrain visualization engine and telemetry data processing pipeline for
+              Chandrayaan-2 lunar orbiter datasets.</p>
+          </div>
+          <span class="ach-score">G 100</span>
+        </li>
+        <li class="ach panel reveal">
+          <span class="ach-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5Zm-6 8.2V15c0 1.9 2.7 4 6 4s6-2.1 6-4v-4.8l-6 3.3-6-3.3Z" /></svg>
+          </span>
+          <div class="ach-body">
+            <p class="ach-kicker">ACHIEVEMENT UNLOCKED · 2024 – 2025</p>
+            <h3 class="ach-title">Naxxatra Sciences — Student Researcher</h3>
+            <p class="ach-desc">Researched neural network topology and built deep learning educational models and Python
+              exercises from first principles.</p>
+          </div>
+          <span class="ach-score">G 80</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ── ZONE 04 · LORE ───────────────────────────────── -->
+    <section id="lore" class="zone" data-zone="3" data-name="LORE">
+      <header class="zone-head">
+        <p class="zone-kicker">ZONE 04</p>
+        <h2 class="zone-title">Lore</h2>
+        <p class="zone-sub">Long-form writing on models, runtimes and experiments.</p>
+      </header>
+      <a href="https://diffusiononmlx.netlify.app/" target="_blank" rel="noopener" class="lore-card panel reveal" id="loreCard">
+        <span class="lore-no">ENTRY 001 · MAY 2026</span>
+        <h3 class="lore-title">The Diffusion Revolt, LLaDA and Masked Diffusion Language Models</h3>
+        <p class="lore-desc">An exploration of non-autoregressive masked diffusion models for text generation and porting
+          them to Apple Silicon using Apple's MLX framework.</p>
+        <span class="lore-cta">READ ENTRY ↗</span>
+        <span class="lore-glyphs" aria-hidden="true">▚▞▚ ▞▚▞ ▚▚▞</span>
+      </a>
+    </section>
+
+    <!-- ── ZONE 05 · BOSS ───────────────────────────────── -->
+    <section id="boss" class="zone boss" data-zone="4" data-name="FINAL BOSS">
+      <header class="zone-head">
+        <p class="zone-kicker">ZONE 05 · FINAL BOSS</p>
+        <h2 class="zone-title">Slide into the inbox</h2>
+        <p class="zone-sub">Working together, systems, AI/ML, or just vibes. The boss only takes one hit.</p>
+      </header>
+
+      <div class="boss-panel panel">
+        <div class="boss-top">
+          <span class="boss-name">THE INBOX <em>Lv. ∞</em></span>
+          <span class="boss-hp-label" id="bossHpLabel">HP 9999 / 9999</span>
+        </div>
+        <div class="boss-hp"><i id="bossHp"></i></div>
+
+        <button class="boss-hit" id="bossHit" data-email="chinmayikr5@gmail.com">
+          <span class="bh-press">PRESS <kbd>E</kbd> TO CONNECT</span>
+          <span class="bh-email">chinmayikr5@gmail.com</span>
+          <span class="bh-sub" id="bossSub">click to copy · deals critical damage</span>
+        </button>
+
+        <p class="party-label">PARTY INVITES</p>
+        <nav class="party" aria-label="External profiles">
+          <a href="https://github.com/rizzler13" target="_blank" rel="noopener"><span>GitHub</span><i>↗</i></a>
+          <a href="https://x.com/realrizzler13" target="_blank" rel="noopener"><span>X / Twitter</span><i>↗</i></a>
+          <a href="https://www.linkedin.com/in/chinmayi-kr" target="_blank" rel="noopener"><span>LinkedIn</span><i>↗</i></a>
+        </nav>
+      </div>
+    </section>
+
+    <footer class="credits">
+      <p class="gg">GG</p>
+      <p class="credits-line">thanks for playing · you farmed <b id="finalAura">0</b> aura · rank <b id="finalRank">NPC</b></p>
+      <p class="credits-small">© chinmayi · built with three.js and too much caffeine · <button class="linkish" id="resetSave">reset save</button></p>
+    </footer>
+  </main>
+
+  <!-- ── Quest briefing ─────────────────────────────────── -->
+  <dialog class="briefing" id="briefing" aria-labelledby="bfTitle">
+    <button class="bf-close" data-close aria-label="Close briefing">✕</button>
+    <div class="bf-art"><img id="bfImg" alt=""></div>
+    <div class="bf-body">
+      <p class="bf-kicker"><span id="bfRarity" class="rarity">LEGENDARY</span> <span id="bfNo">QUEST 01</span></p>
+      <h3 class="bf-title" id="bfTitle">Saraswati</h3>
+      <p class="bf-desc" id="bfDesc"></p>
+      <p class="bf-label">STATS</p>
+      <div class="bf-stats" id="bfStats"></div>
+      <p class="bf-label">LOADOUT</p>
+      <div class="bf-loadout" id="bfStack"></div>
+      <div class="bf-actions">
+        <a class="btn btn-primary" id="bfLive" target="_blank" rel="noopener">▶ PLAY</a>
+        <a class="btn" id="bfSource" target="_blank" rel="noopener">⌘ SOURCE</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/game.js"></script>
 </body>
 
 </html>
