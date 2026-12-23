@@ -45,6 +45,8 @@ export function createPlayer(scene, camera, vox) {
   let yaw = 0, pitch = -0.12, facing = 0, onGround = false, mode = 'third', dist = 4.6, walkT = 0, camY = 0;
   let lastSafe = new THREE.Vector3();
   const camPos = new THREE.Vector3();
+  // scratch vectors, reused every frame (no per-frame garbage)
+  const eye = new THREE.Vector3(), dir = new THREE.Vector3(), pivot = new THREE.Vector3(), back = new THREE.Vector3(), probe = new THREE.Vector3(), want = new THREE.Vector3(), look = new THREE.Vector3();
 
   const collides = (x, y, z) => {
     for (let ix = Math.floor(x - HALF); ix <= Math.floor(x + HALF - 1e-4); ix++)
@@ -123,25 +125,25 @@ export function createPlayer(scene, camera, vox) {
 
     // camera
     camY += (pos.y - camY) * Math.min(1, dt * 14);
-    const eye = new THREE.Vector3(pos.x, camY + EYE, pos.z);
-    const dir = new THREE.Vector3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
+    eye.set(pos.x, camY + EYE, pos.z);
+    dir.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     if (mode === 'first') {
       camera.position.copy(eye);
-      camera.lookAt(eye.clone().add(dir));
+      camera.lookAt(look.copy(eye).add(dir));
     } else {
-      const pivot = eye.clone().add(new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)).multiplyScalar(0.55)).add(new THREE.Vector3(0, 0.15, 0));
-      const back = dir.clone().negate();
+      pivot.set(eye.x + Math.cos(yaw) * 0.55, eye.y + 0.15, eye.z - Math.sin(yaw) * 0.55);
+      back.copy(dir).negate();
       // pull the camera in if a wall is in the way
       let d = dist;
       for (let t = 0.3; t <= dist; t += 0.1) {
-        const p = pivot.clone().addScaledVector(back, t);
-        if (vox.get(Math.floor(p.x), Math.floor(p.y), Math.floor(p.z))) { d = Math.max(0.4, t - 0.3); break; }
+        probe.copy(pivot).addScaledVector(back, t);
+        if (vox.get(Math.floor(probe.x), Math.floor(probe.y), Math.floor(probe.z))) { d = Math.max(0.4, t - 0.3); break; }
       }
-      const want = pivot.clone().addScaledVector(back, d);
+      want.copy(pivot).addScaledVector(back, d);
       camPos.lerp(want, camPos.lengthSq() ? Math.min(1, dt * 18) : 1);
       if (camPos.distanceTo(pivot) > d + 0.05) camPos.copy(want);
       camera.position.copy(camPos);
-      camera.lookAt(pivot.clone().add(dir));
+      camera.lookAt(look.copy(pivot).add(dir));
     }
   }
 

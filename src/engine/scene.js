@@ -13,8 +13,11 @@ import { WATER_Y } from './city.js';
 const FOG = new THREE.Color('#141526');
 
 export function createScene(canvas, { low = false, reduced = false } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-  let dpr = Math.min(window.devicePixelRatio || 1, low ? 1 : 1.5);
+  // low-latency context: desynchronized skips the compositor queue where supported
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance', desynchronized: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, context: gl || undefined, antialias: false, powerPreference: 'high-performance' });
+  const maxDpr = low ? 1.25 : Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(maxDpr, low ? 1 : 1.5);
   renderer.setPixelRatio(dpr);
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -71,7 +74,7 @@ export function createScene(canvas, { low = false, reduced = false } = {}) {
   const moon = new THREE.DirectionalLight(0xb8c4ff, 1.1);
   moon.castShadow = true;
   moon.shadow.mapSize.set(low ? 1024 : 2048, low ? 1024 : 2048);
-  const sc = moon.shadow.camera; sc.left = -45; sc.right = 45; sc.top = 45; sc.bottom = -45; sc.near = 1; sc.far = 220;
+  const sc = moon.shadow.camera; sc.left = -34; sc.right = 34; sc.top = 34; sc.bottom = -34; sc.near = 1; sc.far = 220;
   moon.shadow.bias = -0.0004; moon.shadow.normalBias = 0.04;
   scene.add(moon, moon.target);
 
@@ -300,7 +303,7 @@ export function createScene(canvas, { low = false, reduced = false } = {}) {
     moon.position.copy(focus).addScaledVector(moonDir, 120);
     moon.target.position.copy(focus);
     // snap to texel grid to avoid shimmering
-    const texel = 90 / moon.shadow.mapSize.x;
+    const texel = 68 / moon.shadow.mapSize.x;
     moon.position.x = Math.round(moon.position.x / texel) * texel; moon.position.z = Math.round(moon.position.z / texel) * texel;
     moon.target.position.x = Math.round(moon.target.position.x / texel) * texel; moon.target.position.z = Math.round(moon.target.position.z / texel) * texel;
     sky.position.copy(camera.position); stars.position.copy(camera.position);
@@ -351,6 +354,11 @@ export function createScene(canvas, { low = false, reduced = false } = {}) {
 
   function render() { renderer.shadowMap.needsUpdate = true; composer.render(); }
 
+  function setDpr(v) {
+    dpr = Math.max(0.75, Math.min(maxDpr, v));
+    renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr);
+    resize();
+  }
   function resize() {
     camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
     renderer.setSize(innerWidth, innerHeight, false);
@@ -363,6 +371,7 @@ export function createScene(canvas, { low = false, reduced = false } = {}) {
     renderer, scene, camera, voxelMat, chunkList, meshChunk, update, render, addLabel, labels, buildProps, props,
     setLamps(l) { lamps = l; },
     setFade(f) { grade.uniforms.uFade.value = f; },
+    get dpr() { return dpr; }, maxDpr, setDpr,
   };
 }
 

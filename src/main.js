@@ -100,6 +100,14 @@ addEventListener('keyup', (e) => {
 addEventListener('blur', () => { for (const k of ['fwd', 'back', 'left', 'right']) input[k] = 0; input.run = false; });
 
 const locked = () => document.pointerLockElement === canvas;
+// raw mouse input where supported (no OS acceleration, lower latency)
+function grabMouse() {
+  if (touch || !canvas.requestPointerLock) return;
+  try {
+    const p = canvas.requestPointerLock({ unadjustedMovement: true });
+    if (p && p.catch) p.catch(() => canvas.requestPointerLock());
+  } catch { canvas.requestPointerLock(); }
+}
 canvas.addEventListener('mousedown', (e) => {
   if (!started || uiOpen) return;
   if (locked()) { if (e.button === 0) tryBreak(); return; }
@@ -107,7 +115,7 @@ canvas.addEventListener('mousedown', (e) => {
 });
 let dragMoved = 0;
 addEventListener('mouseup', () => {
-  if (dragging && dragMoved < 4 && started && !uiOpen && !touch) canvas.requestPointerLock?.();
+  if (dragging && dragMoved < 4 && started && !uiOpen) grabMouse();
   dragging = false;
 });
 addEventListener('mousemove', (e) => {
@@ -506,7 +514,7 @@ function begin(newGame) {
   updateHud();
   const s = city.spawn;
   player.place(s.x, s.y, s.z, s.yaw);
-  if (!touch) canvas.requestPointerLock?.();
+  grabMouse();
   if (!hasProgress()) RADIO.intro.forEach(l => radio(l));
   else radio(state.vault ? 'welcome back, agent. the file is still open.' : `welcome back. ${state.solved.length} of 5 letters so far.`);
   if (touch) { radio('left thumb to move, drag right side to look.'); player.zoom(1.6); }
@@ -517,11 +525,22 @@ $('#btnNew').addEventListener('click', () => { if (confirm('start over? your pro
 
 // ── loop ───────────────────────────────────────────────────
 let last = performance.now(), idleWarned = false, waterCooldown = 0;
+// adaptive resolution: hold the frame rate, spend spare GPU on sharpness
+let qT = 0, qN = 0, qSum = 0, qGood = 0, qHold = 0;
+function adaptQuality(rawDt) {
+  qT += rawDt; qN++; qSum += rawDt; qHold -= rawDt;
+  if (qT < 1.5) return;
+  const avg = qSum / qN; qT = qN = qSum = 0;
+  if (avg > 1 / 48 && S.dpr > 0.75) { S.setDpr(S.dpr - 0.25); qGood = 0; qHold = 12; }
+  else if (avg < 1 / 57 && qHold <= 0 && S.dpr < S.maxDpr) { if (++qGood >= 3) { S.setDpr(S.dpr + 0.25); qGood = 0; } }
+  else qGood = 0;
+}
 const focus = new THREE.Vector3();
 const orbitC = new THREE.Vector3(80, G + 6, 80);
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now;
+  if (!document.hidden && raw < 0.5) adaptQuality(raw);
   if (started) {
     player.update(dt, input, uiOpen);
     focus.copy(player.pos);
